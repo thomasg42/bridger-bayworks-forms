@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#141C33">
+<title>Signed forms | Bridger Bayworks</title>
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="portal">
+<header class="top"><img src="../img/logo.png" alt="Bridger Bayworks DIY Garage" height="52"></header>
+<main>
+  <section class="card hero" id="login" hidden>
+    <h1>Signed forms</h1>
+    <p class="lead">Open this page with Max's private link.</p>
+  </section>
+  <div id="app" hidden>
+    <nav class="tabs" aria-label="Portal"><button data-view="people" aria-pressed="true">People</button><button data-view="form" aria-pressed="false">Liability form</button><button data-view="backup" aria-pressed="false">Backup</button></nav>
+    <p class="error" role="alert" id="app-error" hidden></p>
+    <p class="practice" id="practice" hidden>Practice mode. The form wording is not approved yet, so new signatures are marked practice.</p>
+    <p class="warn" id="backup-warn" hidden></p>
+    <section id="people">
+      <label class="search">Find someone<input type="search" id="q" placeholder="Name, phone, plate or address"></label>
+      <div class="tabs small" role="group" aria-label="Show"><button data-status="" aria-pressed="true">Everyone</button><button data-status="signed" aria-pressed="false">Completed</button><button data-status="started" aria-pressed="false">Incomplete</button></div>
+      <p class="fine" id="count" role="status"></p><ul class="people" id="list"></ul>
+      <button class="btn outline" id="older" hidden>Show older</button>
+      <button class="btn outline" id="csv">Download the list (spreadsheet)</button>
+    </section>
+    <section id="person" class="card" hidden></section>
+    <section id="form" class="card" hidden></section>
+    <section id="backup" class="card" hidden></section>
+  </div>
+</main>
+<script type="module" src="../js/portal.js"></script>
+</body>
+</html>

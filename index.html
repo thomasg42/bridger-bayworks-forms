@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141C33">
+<title>Sign in | Bridger Bayworks DIY Garage</title>
+<meta name="description" content="A quick form before you work on your car at Bridger Bayworks.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@800&family=Dancing+Script:wght@600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <img src="img/logo.png" alt="Bridger Bayworks DIY Garage" height="52">
+  <a class="call" href="tel:+14062336598" aria-label="Call Bridger Bayworks at 406-233-6598">Call Now</a>
+</header>
+<p class="practice" id="practice" hidden>Practice copy. This form is not in use yet.</p>
+<main>
+  <section data-step="welcome" class="card hero">
+    <h1 tabindex="-1">Thanks for choosing Bridger Bayworks</h1>
+    <p class="lead">We just need to tidy up a few things so you're good to go to work on your own car. That's it.</p>
+    <button class="btn yellow" id="begin">Let's do it</button>
+    <p class="fine">It only takes a few minutes.</p>
+  </section>
+
+  <section data-step="info" class="card" hidden>
+    <p class="count">Step 1 of 2</p>
+    <h1 tabindex="-1">Thank you!</h1>
+    <p class="lead">We just need to know who you are, how to reach you and what you're working on.</p>
+    <form id="info" novalidate>
+      <div class="two">
+        <label>First name<input name="first_name" autocomplete="given-name" maxlength="60" required></label>
+        <label>Last name<input name="last_name" autocomplete="family-name" maxlength="60" required></label>
+      </div>
+      <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required></label>
+      <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" required></label>
+      <label>Street address<input name="street" autocomplete="street-address" maxlength="160" required></label>
+      <label>City<input name="city" autocomplete="address-level2" maxlength="80" required></label>
+      <div class="two">
+        <label>State<select name="state" autocomplete="address-level1" required></select></label>
+        <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" required></label>
+      </div>
+      <label>Vehicle year, make and model<input name="vehicle" autocomplete="off" maxlength="100" placeholder="2012 Subaru Outback" required></label>
+      <label>License plate<input name="plate" autocomplete="off" autocapitalize="characters" maxlength="20" required><span class="fine">No plate? Type NONE.</span></label>
+      <div class="trap" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+      <p class="fine">Bridger Bayworks keeps this with your form for shop records, safety and billing, with a private backup copy in Google Drive.</p>
+      <p class="error" role="alert" id="info-error" hidden></p>
+      <button class="btn yellow">Submit</button>
+    </form>
+  </section>
+
+  <section data-step="form" class="card" hidden>
+    <p class="count">Step 2 of 2</p>
+    <h1 tabindex="-1" id="form-title"></h1>
+    <p class="lead">Please read all of it. You can sign once you reach the bottom.</p>
+    <article id="form-text"></article>
+    <div id="form-end"></div>
+    <form id="sign" class="signbox" novalidate inert>
+      <h2>Sign here</h2>
+      <p class="locked" id="locked">Scroll through the whole form to unlock this.</p>
+      <div class="tabs" role="group" aria-label="How do you want to sign?">
+        <button type="button" data-mode="drawn" aria-pressed="true">Draw it</button>
+        <button type="button" data-mode="typed" aria-pressed="false">Type it</button>
+      </div>
+      <div id="drawn"><div id="pad"></div><button type="button" class="link" id="clear">Clear and try again</button></div>
+      <div id="typed" hidden><label>Type your full name<input id="typed-name" autocomplete="off" maxlength="120"></label><p class="script" id="typed-preview" aria-hidden="true"></p></div>
+      <dl class="who"><div><dt>Name</dt><dd id="who"></dd></div><div><dt>Vehicle</dt><dd id="car"></dd></div><div><dt>Date and time</dt><dd id="today"></dd></div></dl>
+      <label class="check"><input type="checkbox" id="adult"><span id="adult-text"></span></label>
+      <label class="check"><input type="checkbox" id="agree"><span id="agree-text"></span></label>
+      <p class="error" role="alert" id="sign-error" hidden></p>
+      <button class="btn yellow">Submit</button>
+    </form>
+  </section>
+
+  <section data-step="done" class="card hero" hidden>
+    <h1 tabindex="-1">Thank you for signing</h1>
+    <p class="lead">Have fun working on your own car at Bridger Bayworks!</p>
+    <button class="btn yellow" id="copy">Save my copy</button>
+    <button class="btn outline" id="next">Next person</button>
+    <p class="error" role="alert" id="copy-error" hidden></p>
+  </section>
+</main>
+<div class="scrollbar" id="scrollbar" hidden><div class="bar"><i id="progress"></i></div><button type="button" class="btn yellow" id="more">Keep reading</button></div>
+<noscript><p class="card">This form needs JavaScript. Please ask Max for help, or call 406-233-6598.</p></noscript>
+<script type="module" src="js/customer.js"></script>
+</body>
+</html>
