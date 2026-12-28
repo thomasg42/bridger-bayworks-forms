@@ -76,8 +76,14 @@
   </section>
 
   <section data-step="done" class="card hero" hidden>
-    <h1 tabindex="-1">Thank you for signing</h1>
-    <p class="lead">Have fun working on your own car at Bridger Bayworks!</p>
+    <div class="pass">
+      <b class="tick" aria-hidden="true">✓</b>
+      <h1 tabindex="-1">Please show employee</h1>
+      <p class="pass-name" id="pass-name"></p>
+      <p id="pass-car"></p>
+      <p id="pass-when"></p>
+    </div>
+    <p class="lead">Thank you for signing. Have fun working on your own car at Bridger Bayworks!</p>
     <button class="btn yellow" id="copy">Save my copy</button>
     <button class="btn outline" id="next">Next person</button>
     <p class="error" role="alert" id="copy-error" hidden></p>

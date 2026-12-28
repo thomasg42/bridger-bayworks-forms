@@ -141,6 +141,10 @@ sign.addEventListener('submit', (e) => {
         method: mode, read_to_end: unlocked, adult: true, agree: true,
       });
       signed = out.record;
+      const c = signed.contact;
+      $('#pass-name').textContent = `${c.first_name} ${c.last_name}`;
+      $('#pass-car').textContent = `${c.vehicle}, plate ${c.plate}`;
+      $('#pass-when').textContent = `Signed ${dateTime(signed.signed_at)}`;
       history.replaceState({ step: 'done' }, '');
       show('done');
     } catch (err) {
